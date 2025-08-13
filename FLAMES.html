@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘 FLAMES Animated Edition 💘</title>
+<style>
+    body {
+        background: linear-gradient(to right, #ffecd2, #fcb69f);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+    }
+    h1 {
+        color: #4a148c;
+    }
+    input {
+        padding: 8px;
+        font-size: 14px;
+        width: 250px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        font-size: 14px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    #checkBtn {
+        background-color: #8e24aa;
+        color: white;
+        font-weight: bold;
+    }
+    #resetBtn {
+        background-color: #cfd8dc;
+        margin-left: 10px;
+    }
+    #result {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #4a148c;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+    .emoji {
+        display: inline-block;
+        animation: bounce 1s infinite;
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    .loading {
+        font-size: 16px;
+        color: #4a148c;
+        animation: blink 1s infinite;
+    }
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>💘 FLAMES Couple Match 💘</h1>
+
+<div>
+    <input type="text" id="name1" placeholder="Enter your name">
+</div>
+
+<div style="margin-top: 10px;">
+    <input type="text" id="name2" placeholder="Enter partner's name">
+</div>
+
+<div>
+    <button id="checkBtn" onclick="startFlames()">🔍 Check Relationship</button>
+    <button id="resetBtn" onclick="resetAll()">🔄 Reset</button>
+</div>
+
+<div id="loading" class="loading" style="display:none;">Calculating...</div>
+<div id="result"></div>
+
+<script>
+function removeCommonLetters(name1, name2) {
+    name1 = name1.toLowerCase().replace(/ /g, "").split("");
+    name2 = name2.toLowerCase().replace(/ /g, "").split("");
+
+    for (let i = 0; i < name1.length; i++) {
+        let index = name2.indexOf(name1[i]);
+        if (index !== -1) {
+            name1[i] = "";
+            name2[index] = "";
+        }
+    }
+    return name1.filter(c => c !== "").concat(name2.filter(c => c !== ""));
+}
+
+function flamesResult(count) {
+    let flames = ['F', 'L', 'A', 'M', 'E', 'S'];
+    let index = 0;
+    while (flames.length > 1) {
+        index = (index + count - 1) % flames.length;
+        flames.splice(index, 1);
+    }
+    return flames[0];
+}
+
+function getRelationship(letter) {
+    const map = {
+        'F': 'Friends 🤝',
+        'L': 'Lovers 💞',
+        'A': 'Affection 🌸',
+        'M': 'Marriage 💍',
+        'E': 'Enemies ⚔️',
+        'S': 'Siblings 👯‍♂️'
+    };
+    return map[letter] || "Unknown";
+}
+
+function startFlames() {
+    let name1 = document.getElementById("name1").value.trim();
+    let name2 = document.getElementById("name2").value.trim();
+
+    if (!name1 || !name2) {
+        alert("Please enter both names.");
+        return;
+    }
+
+    document.getElementById("result").style.opacity = "0";
+    document.getElementById("loading").style.display = "block";
+
+    setTimeout(() => {
+        let total = removeCommonLetters(name1, name2).length;
+        let resultLetter = flamesResult(total);
+        let relationship = getRelationship(resultLetter);
+
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("result").innerHTML = 
+            `${name1} ❤️ ${name2}<br><span class="emoji">${relationship}</span>`;
+        document.getElementById("result").style.opacity = "1";
+    }, 2000); // 2 seconds loading animation
+}
+
+function resetAll() {
+    document.getElementById("name1").value = "";
+    document.getElementById("name2").value = "";
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("name1").focus();
+}
+</script>
+
+</body>
+</html>
